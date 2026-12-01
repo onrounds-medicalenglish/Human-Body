@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Human Body – English Practice | On Rounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0B3B36; --accent:#12A594; --accent-soft:#E2F5F2; --bg:#F4FAF9; --card:#FFFFFF;
+  --text:#14302D; --muted:#5B7673; --line:#D5E7E4; --ok:#0E8F5E; --ok-bg:#DDF4E9; --bad:#B3402F; --bad-bg:#FBE6E2;
+  --fs:100%;
+}
+:root[data-theme="dark"]{
+  --brand:#12A594; --accent:#12A594; --accent-soft:#12302D; --bg:#0A1917; --card:#10261F;
+  --text:#E3F2EF; --muted:#8FB0AB; --line:#1E3F3A; --ok:#5FD3A3; --ok-bg:#12382B; --bad:#F09A8B; --bad-bg:#3A1E1A;
+}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header.top{background:var(--brand);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+:root[data-theme="dark"] header.top{background:#0F2B27}
+header.top h1{font-size:1.05rem;margin:0;font-weight:600;flex:1;min-width:200px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;letter-spacing:.02em}
+.tools{display:flex;gap:8px}
+.tools button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:8px;padding:6px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.tools button:hover{background:rgba(255,255,255,.25)}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+nav.menu a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:999px}
+nav.menu a.on,nav.menu a:hover{background:var(--accent-soft);color:var(--text)}
+main{max-width:860px;margin:0 auto;padding:24px 18px 70px}
+h2{font-size:1.5rem;margin:.2em 0 .4em;color:var(--brand)}
+:root[data-theme="dark"] h2{color:var(--text)}
+p.lead{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:6px;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(11,59,54,.12)}
+.tile .n{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+.tile h3{margin:0;font-size:1.02rem}
+.tile p{margin:0;color:var(--muted);font-size:.86rem}
+.chip{align-self:flex-start;margin-top:6px;font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--text)}
+.chip.done{background:var(--ok-bg);color:var(--ok)}
+.badge{display:inline-block;font-size:.68rem;font-weight:700;background:var(--brand);color:#fff;border-radius:6px;padding:2px 8px;margin-left:8px;vertical-align:middle;text-transform:uppercase;letter-spacing:.05em}
+:root[data-theme="dark"] .badge{color:#06201C}
+.box{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:8px;margin:16px 0;font-size:.9rem}
+.box b{color:var(--brand)} :root[data-theme="dark"] .box b{color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.card .qn{font-size:.72rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.card .q{font-weight:600;margin:4px 0 12px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);color:var(--text);border-radius:10px;padding:10px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.opt:hover:enabled{border-color:var(--accent)}
+.opt.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.opt:disabled{cursor:default}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{flex:1;min-width:180px}
+input[type=text],input[type=email]{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);width:100%}
+input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+input.right{border-color:var(--ok);background:var(--ok-bg)} input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer}
+:root[data-theme="dark"] .btn{color:#06201C;background:var(--accent)}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line)}
+.fb{margin-top:10px;font-size:.88rem;padding:10px 12px;border-radius:8px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)} .fb.no{background:var(--bad-bg);color:var(--bad)}
+.fb span{color:var(--text);display:block;margin-top:4px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+.sticky-score{display:flex;align-items:center;gap:12px;font-size:.85rem;font-weight:600;margin:14px 0 4px}
+.sticky-score .bar{flex:1}
+.summary{text-align:center;padding:26px}
+.summary .big{font-size:2.4rem;font-weight:700;color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.prow{display:grid;grid-template-columns:1fr 70px;gap:4px 12px;align-items:center;margin:12px 0}
+.prow a{color:var(--text);font-weight:600;text-decoration:none;font-size:.92rem}
+.prow small{text-align:right;color:var(--muted);font-weight:600}
+.prow .bar{grid-column:1/-1}
+textarea{width:100%;min-height:210px;font:inherit;font-size:.82rem;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);resize:vertical}
+/* registration overlay */
+#gate{position:fixed;inset:0;background:rgba(5,25,22,.82);z-index:20;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px}
+#gate.show{display:flex}
+#gate form{background:var(--card);border-radius:18px;max-width:480px;width:100%;padding:26px 24px;margin:auto}
+#gate h2{margin-top:0}
+#gate label.f{display:block;font-size:.78rem;font-weight:600;margin:12px 0 4px}
+#gate .chk{display:flex;gap:10px;align-items:flex-start;font-size:.82rem;margin:14px 0;background:var(--bg);padding:10px 12px;border:1px solid var(--line);border-radius:10px}
+#gate .chk input{margin-top:3px;accent-color:var(--accent)}
+#gate .err{color:var(--bad);font-size:.82rem;min-height:1.2em;margin:6px 0}
+.who{font-size:.8rem;color:var(--muted);margin-top:8px}
+.who button{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;padding:0}
+.syncst{position:fixed;left:12px;bottom:12px;z-index:6;background:var(--ok-bg);color:var(--ok);font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:999px;display:none;max-width:90vw}
+.syncst.bad{background:var(--bad-bg);color:var(--bad)}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:20px}
+.locked main,.locked nav.menu{filter:blur(6px);pointer-events:none;user-select:none}
+</style>
+</head>
+<body class="locked">
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="22" viewBox="0 0 40 24" aria-hidden="true"><defs><clipPath id="hf"><rect x="0" y="0" width="20" height="24"/></clipPath></defs><rect x="2" y="2" width="36" height="20" rx="10" fill="#12A594"/><rect x="2" y="2" width="36" height="20" rx="10" fill="#0B3B36" clip-path="url(#hf)" stroke="#fff" stroke-width="1.5"/><rect x="2" y="2" width="36" height="20" rx="10" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+    On Rounds
+  </div>
+  <h1>The Human Body · English Practice</h1>
+  <div class="tools">
+    <button id="fsBtn" aria-label="Change text size">A&nbsp;A</button>
+    <button id="thBtn" aria-label="Switch light / dark theme">Theme</button>
+  </div>
+</header>
+<nav class="menu" id="menu"></nav>
+<main id="view"></main>
+<footer>Prepared by Florencia Chiola · English lessons for health professionals</footer>
+
+<div id="syncst" class="syncst" role="status"></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <form id="regForm" novalidate>
+    <h2 id="gt">Welcome! Please register</h2>
+    <p class="lead">Complete these details once to unlock the activities. Your teacher uses them to know who is practising and to read your results.</p>
+    <label class="f" for="fn">First name</label><input type="text" id="fn" autocomplete="given-name">
+    <label class="f" for="ln">Last name</label><input type="text" id="ln" autocomplete="family-name">
+    <label class="f" for="em">Email</label><input type="email" id="em" autocomplete="email">
+    <label class="chk"><input type="checkbox" id="ok"><span>I agree that my name and results are saved on this device and shared with my English teacher for class purposes only.</span></label>
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="regBtn" type="submit" style="width:100%">Enter the activities</button>
+  </form>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- CONTENT ---------- */
+var SECTIONS=[
+{id:"organs",n:1,title:"Organs & Functions",desc:"Vocabulary: what does each organ do?",
+ intro:"Choose the correct answer. Read each question carefully and learn the key words.",
+ qs:[
+ {t:"mcq",q:"Which organ pumps blood around the body?",o:["The lungs","The heart","The liver","The kidneys"],a:1,why:"The heart is a muscular pump that sends blood to all the organs."},
+ {t:"mcq",q:"Which organs help us breathe?",o:["The kidneys","The intestines","The lungs","The ribs"],a:2,why:"The lungs take in oxygen and release carbon dioxide."},
+ {t:"mcq",q:"Which organs filter the blood and produce urine?",o:["The kidneys","The stomach","The pancreas","The lungs"],a:0,why:"The kidneys remove waste and extra water from the blood."},
+ {t:"mcq",q:"Where does food mix with acid and enzymes?",o:["In the heart","In the stomach","In the brain","In the bladder"],a:1,why:"The stomach breaks food down with acid and enzymes."},
+ {t:"mcq",q:"Which organ controls the body through nerve signals?",o:["The brain","The liver","The spleen","The skin"],a:0,why:"The brain sends and receives signals through the nerves."},
+ {t:"mcq",q:"Which organ produces bile and processes many chemicals?",o:["The bladder","The heart","The liver","The throat"],a:2,why:"The liver produces bile, stores energy and processes drugs and toxins."},
+ {t:"mcq",q:"Which bones protect the heart and the lungs?",o:["The ribs","The femur","The skull","The wrist bones"],a:0,why:"The ribs form the rib cage around the chest organs."},
+ {t:"mcq",q:"The femur is the longest bone in the body. Where is it?",o:["In the arm","In the thigh","In the chest","In the head"],a:1,why:"The femur is the thigh bone."}
+ ]},
+{id:"systems",n:2,title:"Body Systems",desc:"Systems and medical adjectives (cardiac, renal…).",
+ intro:"Each body system has a main job. Learn the system names and the medical adjectives.",
+ qs:[
+ {t:"mcq",q:"Which system includes the heart and the blood vessels?",o:["Digestive system","Circulatory system","Skeletal system","Nervous system"],a:1,why:"The circulatory (or cardiovascular) system moves blood around the body."},
+ {t:"mcq",q:"What is the main job of the respiratory system?",o:["To digest food","To move the body","To bring in oxygen and remove carbon dioxide","To fight infections"],a:2,why:"Respiratory = related to breathing."},
+ {t:"mcq",q:"The digestive system breaks down …",o:["air","food","blood","bones"],a:1,why:"Digestion turns food into nutrients the body can absorb."},
+ {t:"mcq",q:"The nervous system includes the brain, the spinal cord and the …",o:["nerves","veins","tendons","ribs"],a:0,why:"Nerves carry signals between the brain and the body."},
+ {t:"mcq",q:"Which system supports the body and protects the organs?",o:["Skeletal system","Urinary system","Immune system","Endocrine system"],a:0,why:"Bones and joints form the skeletal system."},
+ {t:"mcq",q:"“Cardiac” means related to the …",o:["lungs","kidneys","heart","stomach"],a:2,why:"Cardiac arrest = the heart stops."},
+ {t:"mcq",q:"“Renal” means related to the …",o:["liver","kidneys","skin","brain"],a:1,why:"Renal failure = the kidneys stop working properly."},
+ {t:"mcq",q:"“Pulmonary” means related to the …",o:["lungs","bones","heart","intestines"],a:0,why:"A pulmonary specialist = a pulmonologist."}
+ ]},
+{id:"present-simple",n:3,title:"How the Body Works",desc:"Present Simple for facts and routines.",
+ intro:"Use the Present Simple for general facts. Write the correct form of the verb in brackets.",
+ box:"<b>Reminder:</b> he / she / it + verb + <b>s</b> (the heart pump<b>s</b>). Negative: <b>don't / doesn't</b> + base verb. Questions: <b>Do / Does</b> + subject + base verb.",
+ qs:[
+ {t:"fill",q:"The heart ____ (pump) blood around the body.",a:["pumps"],why:"Third person singular: pumps."},
+ {t:"fill",q:"The lungs ____ (take in) oxygen from the air.",a:["take in","take"],why:"Plural subject: no -s. The lungs take in oxygen."},
+ {t:"fill",q:"The kidneys ____ (not / produce) bile.",a:["don't produce","do not produce"],why:"Plural subject: do not (don't) + base verb."},
+ {t:"fill",q:"____ the stomach digest food? (do / does) – Yes, it does.",a:["does"],why:"Questions with “it”: Does + subject + base verb."},
+ {t:"fill",q:"Blood ____ (carry) oxygen to every cell.",a:["carries"],why:"carry → carries (consonant + y → ies)."},
+ {t:"fill",q:"The brain ____ (send) signals through the nerves.",a:["sends"],why:"Third person singular: sends."},
+ {t:"fill",q:"A healthy adult ____ (breathe) about 12 to 20 times per minute.",a:["breathes"],why:"Singular subject: breathes."},
+ {t:"fill",q:"Muscles ____ (not / work) without energy.",a:["don't work","do not work"],why:"Plural subject: don't + base verb."}
+ ]},
+{id:"present-continuous",n:4,title:"What Is Happening Now?",desc:"Present Continuous with patient scenarios.",
+ intro:"Use the Present Continuous for actions happening now. Write the correct form of the verb in brackets.",
+ box:"<b>Reminder:</b> am / is / are + verb<b>-ing</b>. Negative: <b>isn't / aren't</b> + verb-ing. Questions: <b>Is / Are</b> + subject + verb-ing.",
+ qs:[
+ {t:"fill",q:"Look! The patient ____ (cough) a lot.",a:["is coughing","'s coughing"],why:"Is + verb-ing: the action is happening now."},
+ {t:"fill",q:"The nurse ____ (take) the patient's blood pressure now.",a:["is taking"],why:"take → taking (we drop the final -e)."},
+ {t:"fill",q:"She is short of breath. She ____ (not / breathe) normally.",a:["isn't breathing","is not breathing"],why:"Negative: is not (isn't) + breathing."},
+ {t:"fill",q:"____ the patient sweating? (to be)",a:["is"],why:"Questions: Is + subject + verb-ing."},
+ {t:"fill",q:"At the moment, my heart ____ (beat) very fast.",a:["is beating"],why:"Is beating: it is happening right now."},
+ {t:"fill",q:"The doctors ____ (examine) his lungs right now.",a:["are examining"],why:"Plural subject: are + verb-ing."},
+ {t:"fill",q:"The children ____ (not / sleep) now. They are playing.",a:["aren't sleeping","are not sleeping"],why:"Plural subject: are not (aren't) + sleeping."},
+ {t:"fill",q:"We ____ (study) the digestive system this week.",a:["are studying"],why:"Temporary situation around now: are studying."}
+ ]},
+{id:"simple-vs-continuous",n:5,title:"Simple or Continuous?",desc:"Mixed practice: choose the right tense.",
+ intro:"Decide: is it a general fact / routine (Present Simple) or something happening now (Present Continuous)?",
+ qs:[
+ {t:"mcq",q:"The heart ____ blood all the time.",o:["pumps","is pumping"],a:0,why:"General fact → Present Simple."},
+ {t:"mcq",q:"Listen! The patient ____ heavily.",o:["breathes","is breathing"],a:1,why:"“Listen!” signals an action happening now."},
+ {t:"mcq",q:"The lungs ____ oxygen from the air.",o:["absorb","are absorbing"],a:0,why:"A permanent function of the lungs → Present Simple."},
+ {t:"mcq",q:"Right now, the doctor ____ the X-ray.",o:["checks","is checking"],a:1,why:"“Right now” → Present Continuous."},
+ {t:"mcq",q:"She ____ a cough every winter.",o:["has","is having"],a:0,why:"A repeated event (every winter) → Present Simple."},
+ {t:"mcq",q:"I ____ a patient with chest pain at the moment.",o:["see","am seeing"],a:1,why:"“At the moment” → Present Continuous."},
+ {t:"mcq",q:"Which sentence is correct?",o:["The liver is producing bile every day.","The liver produces bile every day."],a:1,why:"“Every day” + a general fact → Present Simple."},
+ {t:"mcq",q:"Which sentence is correct?",o:["I am knowing the answer.","I know the answer."],a:1,why:"State verbs (know, believe, need) are not normally used in the continuous."}
+ ]},
+{id:"academic-writing",n:6,title:"Academic Paragraph",desc:"Connectors and topic sentences for an expository paragraph.",academic:true,
+ intro:"Practise the language of an expository paragraph about the respiratory system: topic sentence, connectors and concluding sentence.",
+ box:"<b>Useful connectors:</b> first / then / subsequently / finally (sequence) · in addition / moreover (add) · however / in contrast (contrast) · consequently / therefore (result).",
+ qs:[
+ {t:"mcq",q:"Which is the best topic sentence for a paragraph about the lungs?",o:["I think lungs are interesting.","The lungs are essential organs that allow the exchange of oxygen and carbon dioxide.","The lungs are in the chest.","Many people smoke."],a:1,why:"A good topic sentence states the main idea clearly and objectively."},
+ {t:"mcq",q:"____, air enters the body through the nose or the mouth.",o:["First","However","Therefore","In contrast"],a:0,why:"“First” opens a sequence of steps."},
+ {t:"mcq",q:"Air then travels through the trachea. ____, it reaches the alveoli, where gas exchange occurs.",o:["In contrast","For example","Subsequently","Otherwise"],a:2,why:"“Subsequently” = after that (sequence)."},
+ {t:"mcq",q:"Oxygen passes into the blood. ____, carbon dioxide leaves the blood.",o:["Nevertheless","In addition","Otherwise","Instead"],a:1,why:"“In addition” adds a related idea."},
+ {t:"mcq",q:"Smoking damages the alveoli. ____, smokers often have reduced lung capacity.",o:["Consequently","In contrast","Meanwhile","For instance"],a:0,why:"“Consequently” introduces a result."},
+ {t:"mcq",q:"Some patients recover quickly from pneumonia. ____, others need several weeks of treatment.",o:["Therefore","In contrast","For instance","Likewise"],a:1,why:"“In contrast” introduces an opposite idea."},
+ {t:"mcq",q:"Which sentence is the best concluding sentence?",o:["In conclusion, the respiratory system ensures that every cell receives the oxygen it needs.","Also, the kidneys filter blood.","I like to breathe.","Next, I will talk about the heart."],a:0,why:"A conclusion summarises the main idea without adding a new topic."},
+ {t:"mcq",q:"Which sentence is more academic?",o:["Lungs are kind of big and they do a lot of stuff.","The lungs contain approximately 300 million alveoli."],a:1,why:"Academic writing is precise, objective and avoids vague words like “stuff”."}
+ ]}
+];
+
+/* ---------- STATE ---------- */
+var KEY="onrounds_body_v1", mem={user:null,progress:{}}, state=mem;
+try{ var raw=localStorage.getItem(KEY); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==="object") state={user:p.user||null,progress:p.progress||{},theme:p.theme,fs:p.fs}; } }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} sync(); }
+/* ---- sending results to the teacher's Google Sheet ---- */
+var ENDPOINT=https://script.google.com/macros/s/AKfycby03wXXiLy_UjSXS0WrtEKAB36OnfNm8bYbOCCv6T43Cc7SZ0_LLykoPpz9UJm5rrkR/exec, syncMsg="", syncT=null;
+function newId(){ return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function payload(){
+  var tc=0,tt=0; var secs=SECTIONS.map(function(s){ var sc=score(s); tc+=sc.correct; tt+=sc.total; return {id:s.id,title:s.title,correct:sc.correct,answered:sc.answered,total:sc.total}; });
+  var u=state.user; return {id:u.id,first:u.first,last:u.last,email:u.email,registered:u.date,updated:new Date().toISOString(),correct:tc,total:tt,sections:secs};
+}
+function send(){
+  if(ENDPOINT.indexOf("http")!==0) return Promise.reject(new Error("not-configured"));
+  return fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload())});
+}
+function sync(){
+  if(!state.user) return; clearTimeout(syncT);
+  syncT=setTimeout(function(){ send().then(function(){syncMsg="ok";paint();},function(e){ syncMsg=(e&&e.message==="not-configured")?"cfg":"err"; paint(); }); },800);
+}
+function paint(){
+  var e=document.getElementById("syncst"); if(!e) return;
+  if(!state.user){ e.style.display="none"; return; }
+  e.style.display="block";
+  if(syncMsg==="ok"){ e.className="syncst"; e.textContent="\u2713 Your results are sent to your teacher automatically"; }
+  else if(syncMsg==="cfg"){ e.className="syncst bad"; e.textContent="\u26a0 Setup incomplete: results are not being sent yet."; }
+  else if(syncMsg==="err"){ e.className="syncst bad"; e.textContent="\u26a0 Could not send your results. Check your internet connection and keep practising: it will retry."; }
+  else e.style.display="none";
+}
+function rec(sec){ return state.progress[sec.id]||(state.progress[sec.id]={}); }
+function score(sec){ var r=rec(sec),a=0,c=0; for(var i=0;i<sec.qs.length;i++){ if(r[i]){ a++; if(r[i].r) c++; } } return {answered:a,correct:c,total:sec.qs.length}; }
+
+/* ---------- HELPERS ---------- */
+function h(tag,attrs,kids){ var e=document.createElement(tag); if(attrs) for(var k in attrs){ if(k==="class") e.className=attrs[k]; else if(k==="html") e.innerHTML=attrs[k]; else if(k==="text") e.textContent=attrs[k]; else e.setAttribute(k,attrs[k]); } (kids||[]).forEach(function(c){ e.appendChild(c); }); return e; }
+function norm(s){ return String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim(); }
+var view=document.getElementById("view");
+
+/* ---------- NAV ---------- */
+function buildMenu(cur){
+  var m=document.getElementById("menu"); m.textContent="";
+  var items=[{id:"home",t:"Home"}].concat(SECTIONS.map(function(s){return {id:s.id,t:s.n+". "+s.title};})).concat([{id:"progress",t:"My progress"}]);
+  items.forEach(function(i){ var a=h("a",{href:"#"+i.id,text:i.t}); if(i.id===cur) a.className="on"; m.appendChild(a); });
+}
+
+/* ---------- VIEWS ---------- */
+function home(){
+  view.textContent="";
+  var name=state.user?state.user.first:"";
+  view.appendChild(h("h2",{text:"Hello"+(name?", "+name:"")+"! Let's learn about the human body"}));
+  view.appendChild(h("p",{class:"lead",text:"Six short activities to practise vocabulary, grammar and academic writing. You get feedback after each answer, and your progress is saved."}));
+  var g=h("div",{class:"grid"});
+  SECTIONS.forEach(function(s){
+    var sc=score(s), done=sc.answered===sc.total;
+    var t=h("a",{class:"tile",href:"#"+s.id});
+    t.appendChild(h("div",{class:"n",text:"Activity "+s.n}));
+    var hh=h("h3",{text:s.title}); if(s.academic) hh.appendChild(h("span",{class:"badge",text:"Academic"}));
+    t.appendChild(hh); t.appendChild(h("p",{text:s.desc}));
+    t.appendChild(h("div",{class:"chip"+(done?" done":""),text:done?("Completed · "+sc.correct+"/"+sc.total):(sc.answered?("In progress · "+sc.answered+"/"+sc.total):"Not started")}));
+    g.appendChild(t);
+  });
+  view.appendChild(g);
+  view.appendChild(h("div",{class:"box",html:"<b>Tip:</b> when you finish, open <b>My progress</b> and copy your results to send them to your teacher."}));
+  var who=h("div",{class:"who"}); who.appendChild(document.createTextNode("Registered as "+state.user.first+" "+state.user.last+" · ")); var b=h("button",{type:"button",text:"Not you? Change user"}); b.onclick=logout; who.appendChild(b); view.appendChild(who);
+}
+
+function section(sec){
+  view.textContent="";
+  var title=h("h2",{text:sec.n+". "+sec.title}); if(sec.academic) title.appendChild(h("span",{class:"badge",text:"Academic"}));
+  view.appendChild(title);
+  view.appendChild(h("p",{class:"lead",text:sec.intro}));
+  if(sec.box) view.appendChild(h("div",{class:"box",html:sec.box}));
+  var sb=h("div",{class:"sticky-score"}); var lab=h("span",{}); var bar=h("div",{class:"bar"},[h("i")]); sb.appendChild(lab); sb.appendChild(bar); view.appendChild(sb);
+  var summ=h("div",{class:"card summary",style:"display:none"});
+  function refresh(){
+    var s=score(sec); lab.textContent=s.answered+" / "+s.total+" answered · "+s.correct+" correct";
+    bar.firstChild.style.width=(s.answered/s.total*100)+"%";
+    if(s.answered===s.total){
+      summ.style.display="block"; summ.textContent="";
+      var pct=Math.round(s.correct/s.total*100);
+      summ.appendChild(h("div",{class:"big",text:s.correct+" / "+s.total}));
+      summ.appendChild(h("p",{text:pct>=80?"Excellent work! 🎉":pct>=50?"Good job! Review the explanations and try again to improve.":"Keep practising! Read the explanations and try again."}));
+      var row=h("div",{class:"row"});
+      var again=h("button",{class:"btn ghost",type:"button",text:"Try again"}); again.onclick=function(){ state.progress[sec.id]={}; save(); section(sec); window.scrollTo(0,0); };
+      var next=SECTIONS[sec.n]; var nx=h("a",{class:"btn",href:"#"+(next?next.id:"progress"),text:next?"Next activity →":"See my progress →",style:"text-decoration:none"});
+      row.appendChild(again); row.appendChild(nx); summ.appendChild(row);
+    } else summ.style.display="none";
+  }
+  sec.qs.forEach(function(q,i){
+    var card=h("div",{class:"card"}); card.appendChild(h("div",{class:"qn",text:"Question "+(i+1)}));
+    var r=rec(sec)[i];
+    function answer(val,ok){
+      rec(sec)[i]={r:ok?1:0,v:val}; save(); refresh();
+    }
+    function showFb(ok){
+      var fb=h("div",{class:"fb "+(ok?"ok":"no")});
+      fb.appendChild(document.createTextNode(ok?"✓ Correct!":"✗ Not quite."+(q.t==="fill"?" Correct answer: "+q.a[0]:"")));
+      fb.appendChild(h("span",{text:q.why})); card.appendChild(fb);
+    }
+    if(q.t==="mcq"){
+      card.appendChild(h("div",{class:"q",text:q.q}));
+      var wrap=h("div",{class:"opts"}); var btns=[];
+      q.o.forEach(function(txt,oi){
+        var b=h("button",{class:"opt",type:"button",text:txt}); btns.push(b);
+        b.onclick=function(){ lock(oi); answer(oi,oi===q.a); showFb(oi===q.a); };
+        wrap.appendChild(b);
+      });
+      function lock(chosen){ btns.forEach(function(b,bi){ b.disabled=true; if(bi===q.a) b.classList.add("right"); else if(bi===chosen) b.classList.add("wrong"); }); }
+      card.appendChild(wrap);
+      if(r){ lock(r.v); showFb(!!r.r); }
+    } else {
+      var parts=q.q.split("____");
+      card.appendChild(h("div",{class:"q",text:parts[0]+"______"+(parts[1]||"")}));
+      var row=h("div",{class:"fillrow"}); var inp=h("input",{type:"text",autocomplete:"off",autocapitalize:"none","aria-label":"Your answer"}); var chk=h("button",{class:"btn",type:"button",text:"Check"});
+      function doCheck(){
+        var v=inp.value; if(!norm(v)) return;
+        var ok=q.a.some(function(x){return norm(x)===norm(v);}); inp.disabled=true; chk.disabled=true; inp.classList.add(ok?"right":"wrong");
+        answer(v,ok); showFb(ok);
+      }
+      chk.onclick=doCheck; inp.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); doCheck(); } };
+      row.appendChild(inp); row.appendChild(chk); card.appendChild(row);
+      if(r){ inp.value=r.v; inp.disabled=true; chk.disabled=true; inp.classList.add(r.r?"right":"wrong"); showFb(!!r.r); }
+    }
+    view.appendChild(card);
+  });
+  view.appendChild(summ); refresh();
+}
+
+function report(){
+  var u=state.user, tot=0, cor=0, lines=[];
+  lines.push("THE HUMAN BODY – ENGLISH PRACTICE RESULTS");
+  lines.push("Student: "+u.first+" "+u.last+" ("+u.email+")");
+  lines.push("Date: "+new Date().toLocaleString("en-GB"));
+  lines.push("");
+  SECTIONS.forEach(function(s){ var sc=score(s); tot+=sc.total; cor+=sc.correct; lines.push(s.n+". "+s.title+": "+sc.correct+"/"+sc.total+" ("+sc.answered+" answered)"); });
+  lines.push(""); lines.push("TOTAL: "+cor+"/"+tot);
+  return lines.join("\n");
+}
+
+function progress(){
+  view.textContent="";
+  view.appendChild(h("h2",{text:"My progress"}));
+  var tot=0,cor=0,ans=0; SECTIONS.forEach(function(s){var sc=score(s);tot+=sc.total;cor+=sc.correct;ans+=sc.answered;});
+  view.appendChild(h("p",{class:"lead",text:"Overall: "+cor+" correct out of "+tot+" questions ("+ans+" answered)."}));
+  var card=h("div",{class:"card"});
+  SECTIONS.forEach(function(s){
+    var sc=score(s); var row=h("div",{class:"prow"});
+    row.appendChild(h("a",{href:"#"+s.id,text:s.n+". "+s.title})); row.appendChild(h("small",{text:sc.correct+"/"+sc.total}));
+    row.appendChild(h("div",{class:"bar"},[h("i",{style:"width:"+(sc.correct/sc.total*100)+"%"})])); card.appendChild(row);
+  });
+  view.appendChild(card);
+  view.appendChild(h("h2",{text:"Send results to your teacher",style:"font-size:1.15rem;margin-top:26px"}));
+  view.appendChild(h("p",{class:"lead",text:"Your results are sent to your teacher automatically (see the note at the bottom of the screen). If it shows a red warning, use “Copy my results” and send them yourself."}));
+  var ta=h("textarea",{readonly:"readonly","aria-label":"Results report"}); ta.value=report(); view.appendChild(ta);
+  var msg=h("div",{class:"who",role:"status"});
+  var row=h("div",{class:"row",style:"justify-content:flex-start"});
+  var cp=h("button",{class:"btn",type:"button",text:"Copy my results"});
+  cp.onclick=function(){
+    ta.focus(); ta.select();
+    var done=false;
+    try{ done=document.execCommand("copy"); }catch(e){}
+    if(!done && navigator.clipboard){ navigator.clipboard.writeText(ta.value).then(function(){msg.textContent="Copied!";},function(){msg.textContent="Select the text above and copy it manually.";}); return; }
+    msg.textContent=done?"Copied!":"Select the text above and copy it manually.";
+  };
+  row.appendChild(cp); view.appendChild(row); view.appendChild(msg);
+}
+
+/* ---------- ROUTER ---------- */
+function route(){
+  if(!state.user) return;
+  var id=(location.hash||"#home").slice(1), sec=null;
+  SECTIONS.forEach(function(s){ if(s.id===id) sec=s; });
+  buildMenu(sec?sec.id:(id==="progress"?"progress":"home"));
+  if(sec) section(sec); else if(id==="progress") progress(); else home();
+  window.scrollTo(0,0); paint();
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- REGISTRATION ---------- */
+var gate=document.getElementById("gate");
+function setLocked(l){ document.body.classList.toggle("locked",l); gate.classList.toggle("show",l); }
+function logout(){ state.user=null; state.progress={}; save(); view.textContent=""; setLocked(true); }
+document.getElementById("regForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=document.getElementById("fn").value.trim(), l=document.getElementById("ln").value.trim(), m=document.getElementById("em").value.trim(), err=document.getElementById("err");
+  if(!f||!l){ err.textContent="Please enter your first and last name."; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)){ err.textContent="Please enter a valid email address."; return; }
+  if(!document.getElementById("ok").checked){ err.textContent="Please accept the privacy notice to continue."; return; }
+  err.textContent=""; var btn=document.getElementById("regBtn"); btn.disabled=true; btn.textContent="Registering\u2026";
+  state.user={id:newId(),first:f,last:l,email:m,date:new Date().toISOString()};
+  function finish(){ btn.disabled=false; btn.textContent="Enter the activities"; save(); setLocked(false); route(); }
+  send().then(finish,function(x){ if(x&&x.message==="not-configured"){ finish(); } else { state.user=null; btn.disabled=false; btn.textContent="Enter the activities"; err.textContent="Could not send your registration. Check your internet connection and try again."; } });
+});
+
+/* ---------- THEME & FONT SIZE ---------- */
+var sizes=["100%","112%","125%"];
+function applyPrefs(){ document.documentElement.setAttribute("data-theme",state.theme==="dark"?"dark":"light"); document.documentElement.style.setProperty("--fs",sizes[state.fs||0]); }
+document.getElementById("thBtn").onclick=function(){ state.theme=state.theme==="dark"?"light":"dark"; save(); applyPrefs(); };
+document.getElementById("fsBtn").onclick=function(){ state.fs=((state.fs||0)+1)%sizes.length; save(); applyPrefs(); };
+applyPrefs();
+
+if(state.user){ setLocked(false); route(); } else setLocked(true);
+if(state.user) sync();
+})();
+</script>
+</body>
+</html>
