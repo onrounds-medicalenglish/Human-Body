@@ -214,7 +214,7 @@ var KEY="onrounds_body_v1", mem={user:null,progress:{}}, state=mem;
 try{ var raw=localStorage.getItem(KEY); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==="object") state={user:p.user||null,progress:p.progress||{},theme:p.theme,fs:p.fs}; } }catch(e){}
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} sync(); }
 /* ---- sending results to the teacher's Google Sheet ---- */
-var ENDPOINT=https://script.google.com/macros/s/AKfycby03wXXiLy_UjSXS0WrtEKAB36OnfNm8bYbOCCv6T43Cc7SZ0_LLykoPpz9UJm5rrkR/exec, syncMsg="", syncT=null;
+var ENDPOINT="https://script.google.com/macros/s/AKfycby03wXXiLy_UjSXS0WrtEKAB36OnfNm8bYbOCCv6T43Cc7SZ0_LLykoPpz9UJm5rrkR/exec", syncMsg="", syncT=null;
 function newId(){ return "s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
 function payload(){
   var tc=0,tt=0; var secs=SECTIONS.map(function(s){ var sc=score(s); tc+=sc.correct; tt+=sc.total; return {id:s.id,title:s.title,correct:sc.correct,answered:sc.answered,total:sc.total}; });
